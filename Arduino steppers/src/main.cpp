@@ -1,18 +1,25 @@
 #include <Arduino.h>
+#include <AccelStepper.h>
 
-// put function declarations here:
-int myFunction(int, int);
+constexpr int ENABLE_PIN = 8;
+constexpr int Z_STEP_PIN = 4;
+constexpr int Z_DIR_PIN  = 7;
+
+AccelStepper stepperZ(AccelStepper::DRIVER, Z_STEP_PIN, Z_DIR_PIN);
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+  // Enable the stepper drivers on the CNC shield (Active LOW)
+  pinMode(ENABLE_PIN, OUTPUT);
+  digitalWrite(ENABLE_PIN, LOW);
+
+  stepperZ.setMaxSpeed(1000.0);
+  stepperZ.setAcceleration(500.0);
+  stepperZ.moveTo(1600);
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
-
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+  if (stepperZ.distanceToGo() == 0) {
+    stepperZ.moveTo(-stepperZ.currentPosition());
+  }
+  stepperZ.run();
 }
