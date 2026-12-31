@@ -1,1 +1,2 @@
 # chalkbot
+Senior capstone design project for a semi-autonomous mobile robot meant to create advertisements on sidewalks using chalk. This repository currently contains simulation code as the intelligence and autonomy team works on the sim-to-real pipeline utilizing python and MuJoCo simulator

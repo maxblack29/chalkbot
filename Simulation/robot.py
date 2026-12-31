@@ -38,7 +38,7 @@ class Gantry:
     def __init__(self):
         self.x = 0.0
         self.y = 0.0
-        self.target = (0.0, 0.0)
+        self.target = (0.0, 0.0) # can change this once we get the gcode working
         self.chalk_down = False
 
     def can_reach(self, x, y):
@@ -46,7 +46,7 @@ class Gantry:
                 and GANTRY_Y_LIMITS[0] <= y <= GANTRY_Y_LIMITS[1])
 
     def set_target(self, x, y):
-        """Set the body-frame goal. Goals outside the travel limits are clamped."""
+        """Set the body-frame goal for the gantry"""
         self.target = (clamp(x, GANTRY_X_LIMITS), clamp(y, GANTRY_Y_LIMITS))
 
     def step(self, dt):
@@ -71,8 +71,8 @@ class Robot:
         self.theta = theta
         self.vx = 0.0  # body-frame velocity
         self.vy = 0.0
-        self.omega = 0.0
-        self.gantry = Gantry()
+        self.omega = 0.0 # angular velocity
+        self.gantry = Gantry() # create and initialize gantry 
         self.strokes = []  # chalk marks: a list of strokes, each a list of world points
         self._drawing = False
 
